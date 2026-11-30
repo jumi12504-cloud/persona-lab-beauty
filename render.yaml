@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: persona-lab-beauty
+    runtime: python
+    plan: free
+    buildCommand: python -m py_compile server.py
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: TEAM_PASSWORD
+        sync: false
